@@ -24,7 +24,9 @@
    - длина 7–15 с, субтитры вшиты;
    - чередовать: 2 развлекательных («отметь друга», мем, POV) → 1 с ценой/программой;
    - CTA: «отметь друга» или слово в комментарии («ГОРЫ»).
-4. **Видео** 1080×1920: из фото `content_system/photos/` (p5,p6,p7,p8,p9,p14 — склоны; h10,h12,h13 — номера)
+4. **Видео** 1080×1920: в первую очередь из живых видео владельца в закрытом репозитории
+   `tapiok-wg/skytravel-footage` (`raw/`, `clips/`, `catalog.md`; клонировать в /home/user/skytravel-footage),
+   иначе из фото `content_system/photos/` (p5,p6,p7,p8,p9,p14 — склоны; h10,h12,h13 — номера)
    или 3D-мультик (`content_system/engine/tour_long.html` + three.js, рендер Playwright покадрово, ffmpeg).
    Анимированный текст, снег. Без музыки — владелец ставит трендовый звук в Instagram.
    Голос по желанию: edge-tts ru-RU-SvetlanaNeural (мужской Dmitry часто падает; запасной — en-US-AndrewMultilingualNeural).
