@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><defs>
+<linearGradient id="sunmm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB627"/><stop offset="1" stop-color="#FF6B1A"/></linearGradient>
+<linearGradient id="mtmm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B4F8A"/><stop offset="1" stop-color="#0B2545"/></linearGradient>
+<clipPath id="discmm"><circle cx="100" cy="100" r="96"/></clipPath>
+</defs><circle cx="100" cy="100" r="96" fill="#0B2545"/>
+<g clip-path="url(#discmm)">
+<circle cx="100" cy="78" r="36" fill="#fff"/><g fill="none" stroke="#0B2545" stroke-width="4.6" stroke-linecap="round">
+<circle cx="100" cy="78" r="19"/>
+<path d="M90.5 61.5 Q97.5 78 90.5 94.5"/>
+<path d="M109.5 61.5 Q102.5 78 109.5 94.5"/>
+<path d="M83.5 68.5 Q100 75.5 116.5 68.5"/>
+<path d="M83.5 87.5 Q100 80.5 116.5 87.5"/>
+</g>
+<path fill="#fff" d="M58 112 L-10 165 L-10 210 L66 210 L62 150Z"/><path fill="#fff" d="M58 112 L62 150 L66 210 L110 210 L100 144Z"/><path d="M-10 250 L124 96 L215 178" fill="none" stroke="#0B2545" stroke-width="7" stroke-linejoin="round"/><path fill="#fff" d="M124 96 L117 142 L111 210 L-10 210 L-10 246Z"/><path fill="#fff" d="M124 96 L215 176 L215 210 L111 210 L117 142Z"/>
+</g></svg>
