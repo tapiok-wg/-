@@ -1,0 +1,124 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#111;color:#fff}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background-size:cover;background-position:center;margin-bottom:20px}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,26,.35),rgba(4,30,26,.05) 40%,rgba(4,30,26,.45))}
+.in{position:absolute;inset:118px 64px 150px 64px;display:flex;flex-direction:column;gap:26px}
+.panel{background:rgba(1,54,44,.9);border:1.5px solid rgba(255,255,255,.14);border-radius:30px;padding:28px 34px}
+.pill{display:inline-block;background:#F28A1E;color:#fff;font-weight:800;font-size:27px;padding:11px 26px;border-radius:40px;margin-bottom:18px}
+.chip{display:inline-flex;align-items:center;gap:10px;background:#0A453A;border-radius:40px;padding:12px 26px;font-weight:700;font-size:28px}
+h1{font-weight:900;font-size:112px;line-height:.98;letter-spacing:-2px;text-transform:uppercase}
+h2{font-weight:900;font-size:66px;letter-spacing:-1px;line-height:1}
+.bar{width:300px;height:9px;border-radius:9px;background:linear-gradient(90deg,#F28A1E,rgba(242,138,30,.2));margin-top:22px}
+.row{display:grid;grid-template-columns:200px 1fr;column-gap:14px;font-size:25px;line-height:1.28;position:relative;padding-left:30px;margin:0 0 11px}
+.row::before{content:"";position:absolute;left:0;top:10px;width:13px;height:13px;border-radius:50%;background:#F28A1E}
+.rows{position:relative}
+.rows::before{content:"";position:absolute;left:5.5px;top:16px;bottom:24px;width:2px;background:rgba(255,255,255,.22)}
+.t{color:#FFAA4A;font-weight:800}
+.m{font-weight:500}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.lab{color:#FFAA4A;font-weight:800;font-size:22px;letter-spacing:1.5px;margin-bottom:14px}
+ul{list-style:none}
+li{font-size:23px;font-weight:500;line-height:1.3;padding-left:26px;position:relative;margin-bottom:12px}
+li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:#F28A1E}
+.chk li::before{width:22px;height:22px;top:3px;left:0;border-radius:6px;background:none;border:2.5px solid #F28A1E}
+.chk li{padding-left:38px}
+.foot{position:absolute;left:64px;right:64px;bottom:52px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:18px;background:#01362C;border:1.5px solid rgba(255,255,255,.15);border-radius:20px;padding:12px 22px}
+.brand img{height:50px}.brand span{font-weight:600;font-size:19px;line-height:1.2;border-left:1.5px solid rgba(255,255,255,.4);padding-left:16px}
+.wa{display:flex;align-items:center;gap:12px;background:#01362C;border:1.5px solid rgba(255,255,255,.15);border-radius:40px;padding:16px 26px;font-weight:700;font-size:22px}
+.wa i{width:30px;height:30px;border-radius:50%;background:#F28A1E;display:inline-block;position:relative}
+.wa i::after{content:"";position:absolute;inset:8px;border:3px solid #fff;border-radius:50%;border-bottom-left-radius:2px}
+.num{position:absolute;top:50px;right:64px;font-weight:800;font-size:24px;background:rgba(1,54,44,.85);padding:10px 20px;border-radius:30px;z-index:2}
+.note{background:#FFF7EC;color:#01362C;border-left:8px solid #F28A1E;border-radius:22px;padding:22px 30px;font-size:25px;font-weight:500;line-height:1.35}
+.note b{color:#D9700F}
+.swipe{font-weight:800;font-size:28px;color:#fff;display:flex;align-items:center;gap:12px}
+</style></head><body>
+
+<!-- 1. COVER -->
+<div class="slide" style="background-image:url(bg1.jpg)"><div class="num">1 / 4</div>
+ <div class="in" style="gap:30px;top:64px">
+  <div><span class="chip"><span style="color:#F28A1E">●</span> Пт — Вс · 2 ночи</span></div>
+  <div><h1>Горнолыжный<br>тур в Каракол</h1><div class="bar"></div></div>
+  <div class="panel" style="font-size:34px;font-weight:600;line-height:1.35;padding:30px 36px">Дорога вдоль Иссык-Куля, два полных дня катания на лыжной базе и горячие источники.</div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+   <span class="chip">Бишкек</span><b style="color:#F28A1E;font-size:34px">→</b><span class="chip">Чолпон-Ата</span><b style="color:#F28A1E;font-size:34px">→</b><span class="chip">Каракол</span><b style="color:#F28A1E;font-size:34px">→</b><span class="chip">Бишкек</span>
+  </div>
+  <div style="margin-top:auto" class="cols">
+   <div class="panel" style="padding:26px 30px"><div class="lab">ДЛЯ КОГО</div><div style="font-size:25px;font-weight:500;line-height:1.35">Опытные лыжники и сноубордисты, а также новички: им поможет инструктор.</div></div>
+   <div class="panel" style="padding:26px 30px"><div class="lab">ТРАНСПОРТ</div><div style="font-size:25px;font-weight:500;line-height:1.35">Комфортный автомобиль или минивэн с опытным водителем, на зимней резине.</div></div>
+  </div>
+ </div>
+ <div class="foot"><div class="brand"><img src="logo.png"><span>Туры по<br>Кыргызстану</span></div><div class="swipe">Листай <span style="color:#F28A1E;font-size:40px">→</span></div></div>
+</div>
+
+<!-- 2. FRIDAY + SATURDAY -->
+<div class="slide" style="background-image:url(bg2.jpg)"><div class="num">2 / 4</div>
+ <div class="in" style="gap:18px;top:56px">
+  <div><h2>ПРОГРАММА ТУРА</h2><div class="bar" style="width:240px;margin-top:16px"></div></div>
+  <div class="panel"><span class="pill">День 1 / Пятница · Дорога в Каракол</span>
+   <div class="rows">
+    <div class="row"><span class="t">16:45</span><span class="m">Сбор группы в Бишкеке</span></div>
+    <div class="row"><span class="t">17:00</span><span class="m">Выезд через Боомское ущелье</span></div>
+    <div class="row"><span class="t">19:30</span><span class="m">Остановка в Балыкчы: туалет, кофе</span></div>
+    <div class="row"><span class="t">20:45–21:30</span><span class="m">Ужин в кафе в Чолпон-Ате</span></div>
+    <div class="row"><span class="t">21:30</span><span class="m">Едем по северному берегу Иссык-Куля</span></div>
+    <div class="row" style="margin:0"><span class="t">00:00</span><span class="m">Приезд в Каракол, подбор снаряжения в прокате, заселение</span></div>
+   </div></div>
+  <div class="panel"><span class="pill">День 2 / Суббота · Весь день на склоне</span>
+   <div class="rows">
+    <div class="row"><span class="t">07:30</span><span class="m">Завтрак в отеле</span></div>
+    <div class="row"><span class="t">08:30</span><span class="m">Выезд на лыжную базу</span></div>
+    <div class="row"><span class="t">09:30</span><span class="m">Ски-пассы, новички начинают занятие с инструктором</span></div>
+    <div class="row"><span class="t">10:00–13:00</span><span class="m">Катание</span></div>
+    <div class="row"><span class="t">14:00–15:45</span><span class="m">Катание</span></div>
+    <div class="row"><span class="t">16:00</span><span class="m">Сбор группы, возвращение в Каракол</span></div>
+    <div class="row"><span class="t">17:30–19:30</span><span class="m">Горячие источники Ак-Суу (по желанию)</span></div>
+    <div class="row" style="margin:0"><span class="t">20:00</span><span class="m">Ужин. Свободный вечер</span></div>
+   </div></div>
+ </div>
+ <div class="foot"><div class="brand"><img src="logo.png"><span>Туры по<br>Кыргызстану</span></div><div class="swipe">Листай <span style="color:#F28A1E;font-size:40px">→</span></div></div>
+</div>
+
+<!-- 3. SUNDAY + INCLUDED -->
+<div class="slide" style="background-image:url(bg3.jpg)"><div class="num">3 / 4</div>
+ <div class="in" style="gap:22px">
+  <div class="panel"><span class="pill">День 3 / Воскресенье · Катание и дорога домой</span>
+   <div class="rows">
+    <div class="row"><span class="t">07:30</span><span class="m">Завтрак в отеле</span></div>
+    <div class="row"><span class="t">08:30</span><span class="m">Выезд на лыжную базу</span></div>
+    <div class="row"><span class="t">09:30</span><span class="m">Покупаем ски-пассы</span></div>
+    <div class="row"><span class="t">10:00–13:00</span><span class="m">Катание</span></div>
+    <div class="row"><span class="t">14:00–17:00</span><span class="m">Катание</span></div>
+    <div class="row"><span class="t">17:00</span><span class="m">Сдаём прокат</span></div>
+    <div class="row"><span class="t">18:30–19:00</span><span class="m">Выезд в Бишкек</span></div>
+    <div class="row" style="margin:0"><span class="t">01:00–02:00</span><span class="m">Приезд в Бишкек, по пути остановка в Чолпон-Ате</span></div>
+   </div></div>
+  <div class="panel"><span class="pill">Что входит</span>
+   <div class="cols">
+    <div><div class="lab">ВХОДИТ</div><ul>
+     <li>Трансфер Бишкек — Каракол — Бишкек</li><li>Поездки на базу и обратно</li><li>2 ночи в отеле, номера на 2–3 человека</li><li>Завтраки (2 раза)</li><li>Организатор всю поездку</li></ul></div>
+    <div><div class="lab">ОПЛАЧИВАЕТСЯ ОТДЕЛЬНО</div><ul>
+     <li>Обеды и ужины</li><li>Ски-пасс (касса базы)</li><li>Аренда снаряжения</li><li>Занятия с инструктором</li><li>Горячие источники</li><li>Личные расходы</li></ul></div>
+   </div></div>
+  <div class="note"><b>Возьмите наличные в сомах:</b> карты принимают не везде.</div>
+ </div>
+ <div class="foot"><div class="brand"><img src="logo.png"><span>Туры по<br>Кыргызстану</span></div><div class="swipe">Листай <span style="color:#F28A1E;font-size:40px">→</span></div></div>
+</div>
+
+<!-- 4. WHAT TO BRING + CTA -->
+<div class="slide" style="background-image:url(bg4.jpg)"><div class="num">4 / 4</div>
+ <div class="in" style="gap:24px">
+  <div class="panel"><span class="pill">Что взять с собой</span>
+   <div class="cols chk" style="gap:10px 24px"><ul>
+     <li>Паспорт или ID-карта</li><li>Термобельё и флиска</li><li>Тёплые перчатки + запасная пара</li><li>Маска или очки</li><li>Тёплые носки</li><li>Зарядка и пауэрбанк</li><li>Термос и перекус</li></ul>
+    <ul><li>Наличные в сомах</li><li>Горнолыжный костюм (есть прокат)</li><li>Шапка, бафф или балаклава</li><li>Крем SPF 50 и бальзам для губ</li><li>Купальник и шлёпанцы для источников</li><li>Личные лекарства</li></ul></div></div>
+  <div class="panel" style="margin-top:auto;text-align:center;padding:44px 40px">
+   <div style="font-weight:900;font-size:62px;line-height:1.05;letter-spacing:-1px">ЗАБРОНИРУЙ<br>МЕСТО</div>
+   <div style="font-size:28px;font-weight:500;margin:18px 0 28px;opacity:.9">Количество мест в группе ограничено</div>
+   <div style="display:inline-flex;align-items:center;gap:14px;background:#F28A1E;border-radius:50px;padding:20px 40px;font-weight:800;font-size:32px">WhatsApp · wa.me/996708470500</div>
+  </div>
+ </div>
+ <div class="foot" style="justify-content:center"><div class="brand"><img src="logo.png"><span>Туры по<br>Кыргызстану</span></div></div>
+</div>
+</body></html>
