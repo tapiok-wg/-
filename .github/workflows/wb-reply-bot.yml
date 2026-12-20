@@ -1,0 +1,53 @@
+name: wb-reply-bot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "wb-reply-bot/**"
+      - ".github/workflows/wb-reply-bot.yml"
+  pull_request:
+    paths:
+      - "wb-reply-bot/**"
+      - ".github/workflows/wb-reply-bot.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: wb-reply-bot
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: wb-reply-bot/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -v
+
+  docker-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t wb-reply-bot .
+      - name: Image starts and checks its settings
+        # Без .env бот должен сразу завершиться с понятной ошибкой, а не упасть на импорте.
+        run: |
+          set +e
+          out=$(docker run --rm wb-reply-bot 2>&1)
+          code=$?
+          echo "$out" | tail -3
+          [ $code -ne 0 ] && echo "$out" | grep -q "Не заданы переменные окружения"
