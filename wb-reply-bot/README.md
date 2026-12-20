@@ -40,6 +40,10 @@ python -m app.main
 
 Дальше в Telegram: `/start` → `/token ВАШ_ТОКЕН_WB` → `/check`.
 
+## Запуск на сервере
+
+Пошагово, с Docker, автоперезапуском и бэкапами: [DEPLOY.md](DEPLOY.md).
+
 ## Подписка и деньги
 
 Оплата идёт в **Telegram Stars**: Telegram требует продавать цифровые услуги в ботах
