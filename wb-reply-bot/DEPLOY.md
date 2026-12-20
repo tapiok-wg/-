@@ -45,29 +45,22 @@ ufw allow OpenSSH && ufw --force enable
 
 ## 3. Код
 
-Код лежит в ветке `claude/pensive-curie-xfnqoo` репозитория `tapiok-wg/-`.
-
-**Если репозиторий публичный:**
-
 ```bash
-git clone -b claude/pensive-curie-xfnqoo https://github.com/tapiok-wg/-.git ~/app
+git clone https://github.com/tapiok-wg/-.git ~/app
 ```
 
-**Если приватный**, дайте серверу ключ только на чтение. Создайте ключ на сервере:
+Если вы сделаете репозиторий приватным, серверу понадобится ключ только на чтение.
+Создайте его на сервере и выведите публичную часть:
 
 ```bash
-ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519
-```
-
-```bash
-cat ~/.ssh/id_ed25519.pub
+ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 && cat ~/.ssh/id_ed25519.pub
 ```
 
 Скопируйте выведенную строку в GitHub: репозиторий → Settings → Deploy keys → Add deploy key
-(галочку «Allow write access» не ставьте). Потом:
+(галочку «Allow write access» не ставьте). Клонируйте по SSH:
 
 ```bash
-git clone -b claude/pensive-curie-xfnqoo git@github.com:tapiok-wg/-.git ~/app
+git clone git@github.com:tapiok-wg/-.git ~/app
 ```
 
 ## 4. Настройки
