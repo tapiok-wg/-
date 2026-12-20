@@ -17,6 +17,7 @@ log = logging.getLogger(__name__)
 AUTO_MIN_RATING = 4
 
 Notify = Callable[[Shop, Item], Awaitable[None]]
+NotifyExpired = Callable[[Shop], Awaitable[None]]
 WBFactory = Callable[[str], WBClient]
 
 
@@ -28,6 +29,10 @@ class PollResult:
     errors: list[str] = field(default_factory=list)
 
 
+class NoAccess(Exception):
+    """Подписка или пробный период закончились."""
+
+
 class ReplyService:
     def __init__(
         self,
@@ -35,11 +40,13 @@ class ReplyService:
         generator: ReplyGenerator,
         notify: Notify,
         wb_factory: WBFactory = WBClient,
+        notify_expired: NotifyExpired | None = None,
     ) -> None:
         self.db = db
         self.generator = generator
         self.notify = notify
         self.wb_factory = wb_factory
+        self.notify_expired = notify_expired
 
     @staticmethod
     def is_auto_sendable(shop: Shop, item: Item) -> bool:
@@ -65,6 +72,8 @@ class ReplyService:
 
     async def poll_shop(self, shop: Shop) -> PollResult:
         result = PollResult()
+        if not shop.has_access():
+            raise NoAccess()
         if not shop.wb_token:
             result.errors.append("Не подключён токен WB")
             return result
@@ -116,6 +125,13 @@ class ReplyService:
 
     async def poll_all(self) -> None:
         for shop in await self.db.list_active_shops():
+            if not shop.has_access():
+                # Без подписки не опрашиваем WB и не тратим запросы к модели.
+                # Напоминаем один раз.
+                if not shop.expiry_notified and self.notify_expired is not None:
+                    await self.db.update_shop(shop.id, expiry_notified=1)
+                    await self.notify_expired(shop)
+                continue
             try:
                 res = await self.poll_shop(shop)
                 log.info("shop %s: %s", shop.id, res)
@@ -143,6 +159,8 @@ class ReplyService:
 
     async def regenerate(self, item_id: int, chat_id: int) -> Item:
         shop, item = await self._load(item_id, chat_id)
+        if not shop.has_access():
+            raise NoAccess()
         draft = await self._draft(shop, item)
         await self.db.update_item(item.id, draft=draft, status="pending", error="")
         return await self.db.get_item(item.id)

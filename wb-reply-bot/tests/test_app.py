@@ -78,7 +78,7 @@ async def db():
 
 
 async def make_shop(db, mode="manual", chat_id=100):
-    shop = await db.get_or_create_shop(chat_id)
+    shop = await db.get_or_create_shop(chat_id, trial_days=7)
     await db.update_shop(shop.id, wb_token="good-token", mode=mode)
     return await db.get_shop(shop.id)
 

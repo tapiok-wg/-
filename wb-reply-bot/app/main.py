@@ -9,7 +9,7 @@ from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 
-from .bot import build_router, make_notifier
+from .bot import build_router, make_expired_notifier, make_notifier
 from .config import Settings
 from .db import Database
 from .llm import ClaudeReplyGenerator
@@ -36,10 +36,12 @@ async def main() -> None:
 
     bot = Bot(settings.telegram_bot_token, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     generator = ClaudeReplyGenerator(model=settings.llm_model, effort=settings.llm_effort)
-    service = ReplyService(db, generator, notify=make_notifier(bot))
+    service = ReplyService(
+        db, generator, notify=make_notifier(bot), notify_expired=make_expired_notifier(bot)
+    )
 
     dp = Dispatcher()
-    dp.include_router(build_router(db, service))
+    dp.include_router(build_router(db, service, settings))
 
     poller = asyncio.create_task(poll_loop(service, settings.poll_interval_seconds))
     try:
