@@ -4,6 +4,10 @@ body{
     justify-content: center;
     align-items: center;
     padding: 100px;
+    min-height: 100vh;
+    margin: 0;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #dff5f2 0%, #7cc7c6 50%, #283149 100%) fixed;
 }
 
 .clock-face{
